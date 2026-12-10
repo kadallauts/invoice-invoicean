@@ -1,0 +1,346 @@
+/* ==========================================================================
+   NAMA TOKO ANDA - INVOICE & SPREADSHEET SYSTEM
+   CSS & PRINT ENGINE STYLING (SINGLE-PAGE A4 GUARANTEED)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary: #d62828;
+  --primary-dark: #ba181b;
+  --primary-light: #fdf2f2;
+  --text-main: #111827;
+  --text-muted: #4b5563;
+  --border-color: #000000;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #1f2937;
+  background-color: #f1f5f9;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ==========================================================================
+   VIRTUAL INVOICE SHEET (SCREEN PREVIEW)
+   ========================================================================== */
+
+.invoice-preview-wrapper {
+  background: #64748b;
+  padding: 24px;
+  border-radius: 16px;
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.invoice-sheet {
+  background: #ffffff;
+  width: 210mm;
+  min-height: 297mm;
+  padding: 20mm 20mm 20mm 20mm;
+  margin: 0 auto;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.25), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+  color: #000000;
+  box-sizing: border-box;
+  position: relative;
+  transition: transform 0.2s ease;
+}
+
+.invoice-sheet a {
+  color: inherit;
+  text-decoration: none;
+}
+.invoice-sheet a:hover {
+  text-decoration: underline;
+}
+
+/* Header Components - Logo Image Sejajar Rapi dengan 4 Baris Teks */
+.invoice-logo-img {
+  width: 102px;
+  height: 102px;
+  object-fit: contain;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.invoice-header-title {
+  font-size: 26px;
+  font-weight: 400;
+  color: #374151;
+  letter-spacing: -0.5px;
+}
+
+.invoice-divider {
+  border-top: 3px double #1f2937;
+  margin-top: 18px;
+  margin-bottom: 24px;
+}
+
+/* Table Invoice - 1:1 Matching Original PDF */
+.invoice-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 24px;
+  border: 1.5px solid #000000;
+  font-size: 14px;
+}
+
+.invoice-table th {
+  border: 1.5px solid #000000;
+  padding: 8px 12px;
+  background-color: #ffffff;
+  font-weight: 700;
+  color: #000000;
+}
+
+.invoice-table td {
+  border: 1.5px solid #000000;
+  padding: 8px 12px;
+  color: #000000;
+  vertical-align: middle;
+}
+
+.invoice-table tr.total-row td {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+/* Form Styles */
+.form-input {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 9px 13px;
+  font-size: 14px;
+  transition: all 0.15s ease-in-out;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #d62828;
+  box-shadow: 0 0 0 3px rgba(214, 40, 40, 0.15);
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: #d62828;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 10px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s;
+  box-shadow: 0 2px 4px rgba(214, 40, 40, 0.2);
+}
+.btn-primary:hover {
+  background-color: #ba181b;
+  box-shadow: 0 4px 6px rgba(214, 40, 40, 0.3);
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 10px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+.btn-secondary:hover {
+  background-color: #f9fafb;
+  border-color: #9ca3af;
+}
+
+.btn-success {
+  background-color: #059669;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 10px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s;
+  box-shadow: 0 2px 4px rgba(5, 150, 105, 0.2);
+}
+.btn-success:hover {
+  background-color: #047857;
+  box-shadow: 0 4px 6px rgba(5, 150, 105, 0.3);
+}
+
+/* Toast Notifications */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.toast {
+  min-width: 320px;
+  padding: 14px 18px;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+  animation: slideIn 0.3s ease forwards;
+}
+
+.toast.success { background-color: #059669; }
+.toast.error { background-color: #dc2626; }
+.toast.info { background-color: #2563eb; }
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* ==========================================================================
+   PRINT ENGINE OPTIMIZATION - STRICT 1-PAGE A4 (NO BLANK PAGES)
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 15mm 12mm 15mm;
+  }
+
+  /* Reset body and html layout */
+  html, body {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    display: block !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide all UI elements */
+  body * {
+    visibility: hidden;
+  }
+
+  .no-print,
+  nav,
+  header,
+  .sidebar,
+  .toast-container,
+  .modal-backdrop,
+  button {
+    display: none !important;
+  }
+
+  /* Reveal and position printable invoice directly at (0,0) on page 1 */
+  #printableInvoice,
+  #printableInvoice * {
+    visibility: visible;
+  }
+
+  #printableInvoice {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    box-sizing: border-box !important;
+    page-break-after: avoid !important;
+    page-break-before: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .invoice-preview-wrapper {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    display: block !important;
+  }
+
+  .invoice-logo-img {
+    width: 102px !important;
+    height: 102px !important;
+    object-fit: contain !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .invoice-table {
+    border: 1.5px solid #000000 !important;
+  }
+
+  .invoice-table th, 
+  .invoice-table td {
+    border: 1.5px solid #000000 !important;
+    color: #000000 !important;
+  }
+
+  .invoice-sheet a {
+    color: #000000 !important;
+    text-decoration: none !important;
+  }
+}
+
+/* Layar lebar: kolom deskripsi memakai satu baris penuh agar tidak terjepit */
+@media screen and (min-width: 1024px) {
+  #itemsContainer > div { flex-wrap: wrap; }
+  #itemsContainer > div > .flex-1 { flex-basis: 100%; }
+  #itemsContainer label { display: block; }
+  div:has(+ #itemsContainer) { display: none !important; }
+}
