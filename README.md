@@ -2,6 +2,11 @@
 
 Web statis untuk membuat invoice A4, mencetaknya ke PDF, dan merekap ke Google Spreadsheet.
 
+## Mulai cepat
+1. Klik tombol hijau **Code** > **Download ZIP**, lalu ekstrak.
+2. Buka `index.html` di browser (perlu internet).
+3. Ganti identitas toko dan hubungkan spreadsheet Anda sendiri (lihat di bawah).
+
 ## Menjalankan
 - Di komputer: ekstrak ZIP, lalu buka `index.html`.
 - Online: unggah folder ini ke hosting statis (Netlify, GitHub Pages, dan sejenisnya).
@@ -23,3 +28,6 @@ bisa mengirim data ke spreadsheet Anda. URL yang diisi lewat menu hanya tersimpa
 
 ## Data
 Riwayat invoice tersimpan di browser (localStorage). Ekspor ke CSV secara berkala sebagai cadangan.
+
+## Lisensi
+MIT. Bebas dipakai, diubah, dan dibagikan dengan tetap menyertakan berkas `LICENSE`.
